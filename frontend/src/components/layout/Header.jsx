@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
 import { useScrolled } from '../../hooks/useScrolled'
+import logoIcon from '../../assets/logo.svg'
 
 const navLinks = [
   { label: 'Home', path: '/' },
@@ -15,15 +16,16 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-[var(--color-border-light)] transition-shadow duration-300 ${
-        scrolled ? 'shadow-md' : ''
-      }`}
+      className={`sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-[var(--color-border-light)] transition-shadow duration-300 ${scrolled ? 'shadow-md' : ''
+        }`}
     >
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         <Link to="/" className="group flex items-center gap-3">
-          <span className="w-10 h-10 rounded-xl bg-[var(--color-primary)] text-white font-bold flex items-center justify-center transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
-            S
-          </span>
+          <img
+            src={logoIcon}
+            alt="PLM"
+            className="w-10 h-10 rounded-xl shadow-sm transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
+          />
           <span className="text-xl font-bold text-[var(--color-text-primary)]">Proactive Life</span>
         </Link>
 
@@ -33,10 +35,9 @@ export default function Header() {
               key={link.path}
               to={link.path}
               className={({ isActive }) =>
-                `px-4 py-2 rounded-full text-sm font-medium transition ${
-                  isActive
-                    ? 'bg-[var(--color-primary-100)] text-[var(--color-primary)]'
-                    : 'text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]'
+                `px-4 py-2 rounded-full text-sm font-medium transition ${isActive
+                  ? 'bg-[var(--color-primary-100)] text-[var(--color-primary)]'
+                  : 'text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]'
                 }`
               }
             >
@@ -65,6 +66,6 @@ export default function Header() {
           )}
         </div>
       </div>
-    </header>
+    </header >
   )
 }

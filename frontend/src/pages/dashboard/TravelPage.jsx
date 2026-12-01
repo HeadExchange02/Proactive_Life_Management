@@ -205,7 +205,7 @@ export default function TravelPage() {
             style={{ background: ACCENT }}
           >
             <Sparkles size={18} />
-            {isLoading ? 'Planning...' : 'Get Recommendations'}
+            {isLoading ? 'Planning...' : 'Plan My Perfect Trip'}
           </button>
         </form>
 

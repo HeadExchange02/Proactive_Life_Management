@@ -6,6 +6,7 @@ import { useAuth } from '../../contexts/AuthContext'
 import { navbarPrimaryItems, navbarMenuItems } from '../../constants/content'
 import ModelSelector from '../ModelSelector'
 import { useScrolled } from '../../hooks/useScrolled'
+import logoIcon from '../../assets/logo.svg'
 
 export default function Navbar() {
   const { user, logout } = useAuth()
@@ -21,17 +22,18 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`sticky top-0 z-40 w-full border-b border-[var(--color-border-light)] bg-[var(--color-bg-card)]/90 backdrop-blur-xl transition-shadow duration-300 ${
-        scrolled ? 'shadow-md' : ''
-      }`}
+      className={`sticky top-0 z-40 w-full border-b border-[var(--color-border-light)] bg-[var(--color-bg-card)]/90 backdrop-blur-xl transition-shadow duration-300 ${scrolled ? 'shadow-md' : ''
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-4">
           {/* Logo */}
           <Link to="/dashboard" className="group flex items-center gap-2.5 font-bold shrink-0">
-            <span className="w-9 h-9 rounded-xl bg-[var(--color-primary)] text-white flex items-center justify-center font-bold shadow-sm transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
-              PL
-            </span>
+            <img
+              src="/logo.svg"
+              alt="PLM - Proactive Life Management"
+              className="w-10 h-10 rounded-xl shadow-sm transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
+            />
             <span className="hidden sm:inline text-[var(--color-text-primary)]">Proactive Life</span>
           </Link>
 
@@ -42,10 +44,9 @@ export default function Navbar() {
                 key={item.id}
                 to={item.path}
                 className={({ isActive }) =>
-                  `px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition ${
-                    isActive
-                      ? 'bg-[var(--color-primary)] text-white'
-                      : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]'
+                  `px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition ${isActive
+                    ? 'bg-[var(--color-primary)] text-white'
+                    : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]'
                   }`
                 }
               >
@@ -139,10 +140,9 @@ export default function Navbar() {
                 to={item.path}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `block px-4 py-2.5 rounded-lg text-sm font-medium ${
-                    isActive
-                      ? 'bg-[var(--color-primary)] text-white'
-                      : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)]'
+                  `block px-4 py-2.5 rounded-lg text-sm font-medium ${isActive
+                    ? 'bg-[var(--color-primary)] text-white'
+                    : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)]'
                   }`
                 }
               >

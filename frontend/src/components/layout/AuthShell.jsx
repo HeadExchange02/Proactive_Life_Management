@@ -1,4 +1,5 @@
 import { Bot, Plane, Stethoscope, Wheat } from 'lucide-react'
+import logoIcon from '../../assets/logo.svg'
 
 const HIGHLIGHTS = [
   { icon: Bot, text: 'An AI agent that routes you to the right tool' },
@@ -19,10 +20,9 @@ export default function AuthShell({ children }) {
         <div style={{ '--i': 2 }} className="absolute -left-16 bottom-0 w-72 h-72 rounded-full bg-white/5 animate-float-slow" />
 
         <div className="relative flex items-center gap-2.5 font-bold text-white">
-          <span className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">PL</span>
+          <img src={logoIcon} alt="PLM" className="w-10 h-10 rounded-xl shadow-sm" />
           Proactive Life
         </div>
-
         <div className="relative">
           <h1 className="text-4xl font-black text-white leading-tight mb-3">
             Your Life Guide for Bangladesh
